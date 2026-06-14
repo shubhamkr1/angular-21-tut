@@ -9,4 +9,6 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('angular-21-tut');
+  name = "Yudhisthir"  // this is a property, let var const not required 
+  age = 45
 }

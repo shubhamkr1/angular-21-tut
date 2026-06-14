@@ -1,0 +1,34 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <div>
+        <label>Email</label>
+        <input type="email" formControlName="email" />
+        @if (showFieldErrors('email')) {
+            <div>
+                @if (hasError('email', 'required')) {
+                    <span>Email is required</span>
+                }
+                @if (hasError('email', 'email')) {
+                    <span>Enter a valid email</span>
+                }
+            </div>
+        }
+    </div>
+
+    <div>
+        <label>Password</label>
+        <input type="password" formControlName="password" />
+        @if (showFieldErrors('password')) {
+            <div>
+                @if (hasError('password', 'required')) {
+                    <span>Password is required</span>
+                }
+                @if (hasError('password', 'minlength')) {
+                    <span>Min 8 characters</span>
+                }
+            </div>
+        }
+    </div>
+
+    <button type="submit" [disabled]="form.invalid">Login</button>
+</form>
